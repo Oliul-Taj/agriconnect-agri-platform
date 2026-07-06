@@ -4,7 +4,15 @@ AgriConnect is a prototype for a single digital system for agriculture in Bangla
 
 Built in June–July 2026.
 
-The source code and project documents are not public because this work was done for someone else. This repo only shows what the project does, my part in it and some images.
+The source code and the full proposal are not public because this work was done for someone else. This repo only shows what the project does, my part in it and some images.
+
+## The problem it targets
+- Data silos: there is no real-time link between the Ministry of Agriculture, upazila agriculture officers and smallholder farmers, so yield and trade figures come from delayed paper reports.
+- Late response to outbreaks: pests and crop diseases are often noticed only after a lot of damage.
+- Leakage in subsidies: fertilizer, seed and cash support is hard to trace without a ledger that ties each allocation to a farmer's national ID.
+
+## Planned system
+The proposal describes three parts: a ministry GIS dashboard for national crop figures and alerts, an upazila officer portal for verifying farmers, allocating subsidised inputs and sending advisories, and a farmer mobile app where farmers register with their NID and send leaf photos or voice notes in local dialects for AI crop diagnosis. The working prototype is a Flask app with a web dashboard that covers registration, allocation, the audit ledger, SMS broadcast and diagnosis.
 
 ## What the prototype does
 | Area | API |
@@ -23,3 +31,10 @@ The source code and project documents are not public because this work was done 
 
 ## Stack
 Python, Flask, SQLite.
+
+## Diagrams
+| Diagnostic pipeline | Deployment roadmap |
+|---|---|
+| ![](images/diagnostic-pipeline.png) | ![](images/deployment-roadmap.png) |
+
+The roadmap plans discovery and prototype (months 1–2), a regional pilot in three districts (months 3–5), security hardening and government API integration (months 6–8), and rollout to all 64 districts (months 9–12).
