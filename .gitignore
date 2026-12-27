@@ -1,5 +1,33 @@
-~$*
-*.tmp
-.DS_Store
+# Python
 __pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+
+# Databases & Secrets
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS / Editor / Temp
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+~$*

@@ -3,13 +3,23 @@
 ![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Backend-Flask-000000?logo=flask)
 ![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite)
-![Type](https://img.shields.io/badge/Type-Prototype%20Showcase-orange)
+![FastAPI](https://img.shields.io/badge/v2%20Backend-FastAPI-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/v2%20Frontend-React%20%2B%20TypeScript-61DAFB?logo=react&logoColor=black)
 
 AgriConnect is a prototype for a unified digital agriculture platform in Bangladesh, where farmer records, input subsidies, and extension advice remain largely paper-based and fragmented across offices. It registers farmers against their national ID, lets agriculture officers allocate inputs against crop targets, records every allocation in an audit ledger, sends SMS broadcasts, and exposes a crop disease diagnosis endpoint. I built the working Flask prototype and wrote the technical proposal around it.
 
 Built in June–July 2026.
 
-> The source code and full proposal are not public because this work was done for someone else. This repo shows what the project does, my part in it, and system diagrams.
+## v2 Application (`v2/`)
+
+The full-stack v2 implementation is in [`v2/`](v2/): a FastAPI backend and React + TypeScript frontend covering farmer registration, audited input vouchers with dealer PIN redemption, crop triage, SMS alerts, and Bangla/English support.
+
+```bash
+cd v2
+./setup.sh            # local dev run (or: docker compose up --build)
+```
+
+Details, demo roles, and architecture notes are in [`v2/README.md`](v2/README.md) and [`v2/DEVELOPMENT_PLAN.md`](v2/DEVELOPMENT_PLAN.md).
 
 ## The problem it targets
 - **Data silos:** no real-time link between the Ministry of Agriculture, upazila agriculture officers, and smallholder farmers, leaving yield and trade data delayed in paper reports.
@@ -49,5 +59,7 @@ Python, Flask, SQLite.
 ├── images/
 │   ├── diagnostic-pipeline.png
 │   └── deployment-roadmap.png
+├── v2/                         # FastAPI + React/TypeScript v2 application
+├── .github/workflows/          # CI workflow for v2
 └── README.md
 ```

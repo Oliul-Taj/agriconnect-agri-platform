@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: agriconnect
+      POSTGRES_USER: agriconnect
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agriconnect"]
+      interval: 5s
+      retries: 10
+  backend:
+    build: ./backend
+    environment:
+      AGRI_ENV: production
+      DATABASE_URL: postgresql+psycopg://agriconnect:${POSTGRES_PASSWORD}@postgres:5432/agriconnect
+      AGRI_JWT_SECRET: ${AGRI_JWT_SECRET:?set it (32+ characters)}
+      AGRI_FIELD_ENCRYPTION_KEY: ${AGRI_FIELD_ENCRYPTION_KEY:?set it (32+ characters)}
+      AGRI_SIGNING_SECRET: ${AGRI_SIGNING_SECRET:?set it (32+ characters)}
+      AGRI_ADMIN_EMAIL: ${AGRI_ADMIN_EMAIL:-}
+      AGRI_ADMIN_PASSWORD: ${AGRI_ADMIN_PASSWORD:-}
+    volumes: ["uploads:/app/data"]
+    depends_on:
+      postgres: { condition: service_healthy }
+  frontend:
+    build: ./frontend
+    ports: ["5174:80"]
+    depends_on: [backend]
+volumes:
+  pgdata:
+  uploads:
