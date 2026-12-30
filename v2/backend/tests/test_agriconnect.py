@@ -129,7 +129,8 @@ def test_offline_sync(client, login):
     b = client.post(f"{API}/sync", json={"ops": ops[:2]}, headers=h).json()["results"]
     assert b == a[:2] and client.get(f"{API}/farmers", headers=h).json()["total"] == before
     sid = a[0]["server_id"]
-    edit = lambda v, crop: {"ops": [{"id": uuid.uuid4().hex, "type": "farmer.update", "target": sid, "data": {"version": v, "crop": crop}}]}
+    def edit(v, crop):
+        return {"ops": [{"id": uuid.uuid4().hex, "type": "farmer.update", "target": sid, "data": {"version": v, "crop": crop}}]}
     assert client.post(f"{API}/sync", json=edit(1, "potato"), headers=h).json()["results"][0]["status"] == "applied"
     assert client.post(f"{API}/sync", json=edit(1, "jute"), headers=h).json()["results"][0]["status"] == "conflict"
 

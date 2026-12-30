@@ -4,6 +4,8 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt "psycopg[binary]>=3.2.0"
 COPY app ./app
+COPY alembic.ini ./
+COPY migrations ./migrations
 RUN useradd -m appuser && mkdir -p data && chown -R appuser /app
 USER appuser
 EXPOSE 8001

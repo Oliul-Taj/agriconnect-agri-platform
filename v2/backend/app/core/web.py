@@ -13,7 +13,8 @@ from sqlalchemy import text
 
 from app.core.auth_router import router as auth_router
 from app.core.config import get_settings
-from app.core.database import Base, SessionLocal, engine
+from app.core.database import SessionLocal
+from app.core.migrate import prepare_database
 from app.core.team_router import router as team_router
 
 
@@ -22,7 +23,7 @@ def create_app(description: str, routers: list[APIRouter], seed) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
-        Base.metadata.create_all(engine)
+        prepare_database()
         with SessionLocal() as db:
             seed(db)
         yield
