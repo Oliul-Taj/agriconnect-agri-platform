@@ -10,6 +10,15 @@ AgriConnect is a prototype for a unified digital agriculture platform in Banglad
 
 Built in June–July 2026.
 
+## Status and comparison
+
+- **Status:** Local prototype (`v1` Flask and `v2` FastAPI/React); not deployed to a public URL.
+- **Collaboration:** Collaboration is invited — open an issue or pull request, or reach out via my [GitHub profile](https://github.com/Oliul-Taj).
+- **Comparison:** Compared to farm-management logs like [farmOS](https://farmos.org/) or advisory video networks like [Digital Green](https://digitalgreen.org/), AgriConnect ties NID-based farmer registration directly to HMAC-signed subsidy vouchers, an audit-logged allocation ledger, SMS broadcasts, and offline symptom triage.
+- **Measured benchmark:** Running `v2/backend/app/services/crop_doctor.py` (`triage`) together with `geo.py` (`area_decimal`) via [`benchmarks/bench_crop_triage.py`](benchmarks/bench_crop_triage.py) evaluates 5,000 farmer submissions in 36.00 ms (138.9k cases/s, 7.2 µs/case) locally without external inference calls.
+
+![AgriConnect v2 crop triage benchmark](assets/benchmark-crop-triage.png)
+
 ## v2 Application (`v2/`)
 
 The full-stack v2 implementation is in [`v2/`](v2/): a FastAPI backend and React + TypeScript frontend covering farmer registration, audited input vouchers with dealer PIN redemption, crop triage, SMS alerts, and Bangla/English support.
